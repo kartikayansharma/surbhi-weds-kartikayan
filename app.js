@@ -7,11 +7,11 @@
 const WEDDING_DETAILS = {
   groom: { firstName: "Kartikayan", fullName: "Kartikayan Sharma", parents: "Mrs. Anita Sharma & Mr. Sushil Kumar Sharma" },
   bride: { firstName: "Surbhi", fullName: "Surbhi Jain", parents: "Mrs. Indu Jain & Mr. Mukesh Jain" },
-  blessings: ["Late Smt. Rama Devi & Late Shri Ramesh Chandra Sharma"],
-  hosts: ["Mrs. Anita Sharma & Mr. Sushil Kumar Sharma"],
-  hostFamily: "The Sharma family",
+  blessings: ["Late Smt. Imarti Devi & Late Shri Nunimal Jain"],
+  hosts: ["Mrs. Indu Jain & Mr. Mukesh Jain"],
+  hostFamily: "The Jain family",
   weddingDate: "2027-02-20T18:30:00+05:30", // countdown target (pheras)
-  calendar: { title: "Kartikayan & Surbhi's Wedding", start: "2027-02-19T13:00:00+05:30", end: "2027-02-20T23:30:00+05:30" },
+  calendar: { title: "Surbhi & Kartikayan's Wedding", start: "2027-02-19T13:00:00+05:30", end: "2027-02-20T23:30:00+05:30" },
   venue: {
     name: "La Perle River Resort",
     address: "Village Ladhuachaur, P.O. Dhikuli, Ramnagar, Nainital, Uttarakhand 244715",
@@ -118,7 +118,7 @@ function renderText() {
   $("#routeLink").href = d.venue.mapLink;
 
   // RSVP: one button to accept, one to decline — each opens WhatsApp with a ready message
-  const pair = `${d.groom.firstName} & ${d.bride.firstName}`;
+  const pair = `${d.bride.firstName} & ${d.groom.firstName}`;
   const wa = (text) => `https://wa.me/${d.rsvp[0].phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
   $("#rsvpYes").href = d.rsvpLink || wa(`Hi! I'm happy to confirm that I will be attending ${pair}'s wedding.`);
   $("#rsvpNo").href = d.rsvpLink || wa(`Hi! Sadly I won't be able to attend ${pair}'s wedding. Sending my love and blessings.`);
