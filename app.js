@@ -26,7 +26,7 @@ const WEDDING_DETAILS = {
   instagram: "", // e.g. "https://instagram.com/yourhandle" — if empty, opens the hashtag page
   rsvpLink: "",  // e.g. a Google Form. If empty, RSVP opens WhatsApp to the first contact.
   rsvp: [
-    { name: "Kartikayan Sharma", phone: "+919968431431", display: "Kartikayan Sharma | +91 99684 31431" }
+    { name: "Mr. Mukesh Jain", phone: "+919810196478", display: "Mr. Mukesh Jain | +91 98101 96478" }
   ],
   // Day-by-day timeline (icon names are drawn by TIMELINE_ICONS below)
   timeline: [
