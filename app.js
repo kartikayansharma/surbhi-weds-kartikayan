@@ -25,6 +25,7 @@ const WEDDING_DETAILS = {
   parking: "[Parking arrangements at the venue.]",
   instagram: "", // e.g. "https://instagram.com/yourhandle" — if empty, opens the hashtag page
   rsvpLink: "",  // e.g. a Google Form. If empty, RSVP opens WhatsApp to the first contact.
+  whatsapp: "+919205345887", // number for the attend / can't attend buttons
   rsvp: [
     { name: "Mr. Mukesh Jain", phone: "+919810196478", display: "Mr. Mukesh Jain | +91 98101 96478" }
   ],
@@ -35,6 +36,7 @@ const WEDDING_DETAILS = {
       items: [
         { time: "11:00 AM – 12:00 PM", title: "Guest Arrival & Check-in", icon: "suitcase" },
         { time: "1:00 PM", title: "Welcome Lunch & Haldi Ceremony", icon: "plate" },
+        { time: "2:30 PM", title: "Bhaat", icon: "thali" },
         { time: "4:30 PM", title: "Evening Hi-Tea", icon: "cup" },
         { time: "6:00 PM", title: "Sagai – Tikaa", icon: "diya" },
         { time: "6:30 PM", title: "Gaud Bharai", icon: "thali" },
@@ -46,9 +48,10 @@ const WEDDING_DETAILS = {
       day: "Day 2", date: "Sat, 20 Feb", heading: "Saturday, 20 February", start: "2027-02-20",
       items: [
         { time: "7:00 AM – 10:00 AM", title: "Breakfast", icon: "cup" },
+        { time: "8:00 AM", title: "Mandha", icon: "diya" },
         { time: "12:00 PM", title: "Lunch", icon: "plate" },
-        { time: "1:00 PM", title: "Ghudchari & Baraat", image: "./assets/art/icon-ghodi.png" },
-        { time: "4:00 PM", title: "Varmala", icon: "garland" },
+        { time: "1:00 PM", title: "Reception of Baraat", image: "./assets/art/icon-ghodi.png" },
+        { time: "3:00 PM", title: "Varmala", icon: "garland" },
         { time: "4:30 PM", title: "Sunset Snacks & Hi-Tea", icon: "stand" },
         { time: "5:00 PM", title: "Phere", icon: "fire" },
         { time: "6:00 PM onwards", title: "Dinner", icon: "cloche" },
@@ -119,7 +122,7 @@ function renderText() {
 
   // RSVP: one button to accept, one to decline — each opens WhatsApp with a ready message
   const pair = `${d.bride.firstName} & ${d.groom.firstName}`;
-  const wa = (text) => `https://wa.me/${d.rsvp[0].phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+  const wa = (text) => `https://wa.me/${d.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
   $("#rsvpYes").href = d.rsvpLink || wa(`Hi! I'm happy to confirm that I will be attending ${pair}'s wedding.`);
   $("#rsvpNo").href = d.rsvpLink || wa(`Hi! Sadly I won't be able to attend ${pair}'s wedding. Sending my love and blessings.`);
 
